@@ -11,6 +11,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Organizar arquivos nas pastas
+        run: |
+          mkdir -p app/src/main/assets app/src/main/res/values app/src/main/res/xml app/src/main/java/com/aestrada/cinco
+          cp app-build.gradle app/build.gradle
+          cp AndroidManifest.xml app/src/main/AndroidManifest.xml
+          cp MainActivity.java app/src/main/java/com/aestrada/cinco/MainActivity.java
+          cp index.html app/src/main/assets/index.html
+          cp network_security_config.xml app/src/main/res/xml/network_security_config.xml
+          cp styles.xml app/src/main/res/values/styles.xml
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
