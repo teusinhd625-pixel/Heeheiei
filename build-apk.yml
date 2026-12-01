@@ -1,0 +1,38 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Organizar arquivos nas pastas
+        run: |
+          mkdir -p app/src/main/assets app/src/main/res/values app/src/main/res/xml app/src/main/java/com/aestrada/cinco
+          cp app-build.gradle app/build.gradle
+          cp AndroidManifest.xml app/src/main/AndroidManifest.xml
+          cp MainActivity.java app/src/main/java/com/aestrada/cinco/MainActivity.java
+          cp index.html app/src/main/assets/index.html
+          cp network_security_config.xml app/src/main/res/xml/network_security_config.xml
+          cp styles.xml app/src/main/res/values/styles.xml
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - run: gradle :app:assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: A-Estrada-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
